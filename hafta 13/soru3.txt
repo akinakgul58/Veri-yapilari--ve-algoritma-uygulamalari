@@ -1,0 +1,38 @@
+3. Soru – Dijkstra Algoritması
+
+A düğümünden diğer tüm düğümlere en kısa yolları bulmak için mesafe tablosunu 
+adım adım güncelliyoruz (parantez içindeki harfler o düğüme hangi düğüm 
+üzerinden gelindiğini gösteriyor):
+
+Adım       | Seçilen | d[A]  | d[B]   | d[C]   | d[D]
+-----------|---------|-------|--------|--------|-------
+Başlangıç  | -       | 0 (-) | Sonsuz | Sonsuz | Sonsuz
+1. Adım    | A       | 0 (-) | 4 (A)  | 3 (A)  | 7 (A)
+2. Adım    | C       | 0 (-) | 4 (A)  | 3 (A)  | 7 (A)
+3. Adım    | B       | 0 (-) | 4 (A)  | 3 (A)  | 7 (A)
+4. Adım    | D       | 0 (-) | 4 (A)  | 3 (A)  | 7 (A)
+
+Adımların açıklaması:
+1. A düğümünden başlıyoruz. Doğrudan komşuları olan B'ye 4, C'ye 3, D'ye 7 maliyetiyle gidilebildiği için tabloyu güncelliyoruz.
+2. Ziyaret edilmemiş düğümlerden en kısa mesafeye sahip olan C'yi (3) seçip uğruyoruz. 
+C üzerinden B'ye gitmek 3 + 2 = 5 tutuyor; elimizdeki 4 değerinden büyük olduğu için güncellemiyoruz.
+D'ye gitmek ise 3 + 5 = 8 tutuyor, 7'den büyük olduğu için o da değişmiyor.
+3. Kalanlardan en küçük mesafeli düğüm olan B'ye (4) uğruyoruz. 
+B üzerinden D'ye gitmek 4 + 6 = 10 tutuyor, mevcut 7 değerinden büyük olduğu için tablo yine değişmiyor.
+4. Son olarak D düğümüne (7) uğruyoruz, gidilecek başka komşu kalmadığı için bitiriyoruz.
+
+A çıkışlı en kısa yollar ve uğranan düğümler:
+- A -> A : Uğranan düğüm: A (Maliyet: 0)
+- A -> C : Uğranan düğümler: A -> C (Maliyet: 3)
+- A -> B : Uğranan düğümler: A -> B (Maliyet: 4)
+- A -> D : Uğranan düğümler: A -> D (Maliyet: 7)
+(Algoritma boyunca düğümlere uğrama sırası: A -> C -> B -> D)
+
+Prim ve Kruskal ile Karşılaştırma:
+Dijkstra sonucunda A merkezli oluşan ağaçta (A,B), (A,C) ve (A,D) kenarları kullanıldı ve bu kenarların toplam ağırlığı 4 + 3 + 7 = 14 çıktı.
+Prim ve Kruskal algoritmalarında ise (A,C), (B,C) ve (C,D) kenarları seçilip toplam 10 maliyetine ulaşılmıştı.
+ Bu farkın nedeni algoritmaların amacından kaynaklanıyor:
+  Prim ve Kruskal bütün grafı en az toplam maliyetle birbirine bağlamayı (minimum kapsayan ağacı) hedeflerken, Dijkstra sadece başlangıç 
+  düğümü olan A'dan diğer düğümlere tek tek en kısa yoldan ulaşmaya odaklanır.
+  Örneğin D düğümüne C üzerinden gitmek (A -> C -> D = 8) yerine doğrudan (A,D) = 7 kenarını kullanmak A'dan D'ye olan mesafeyi kısalttığı için toplam 
+  ağaç maliyeti artsa bile Dijkstra bu yolu tercih etmiştir.

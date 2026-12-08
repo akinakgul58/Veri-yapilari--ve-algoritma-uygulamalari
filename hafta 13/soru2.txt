@@ -1,0 +1,17 @@
+2. Soru – Kruskal Algoritması
+
+Önce tüm kenarları ağırlıklarına göre küçükten büyüğe sıralıyoruz:
+(B,C) = 2, (A,C) = 3, (A,B) = 4, (C,D) = 5, (B,D) = 6, (A,D) = 7
+
+Sırayla çevrim oluşturmayan kenarları ağaca eklemeye başlıyoruz:
+- İlk olarak en küçük kenar olan (B,C) = 2'yi alıyoruz. Çevrim yok, B ve C düğümleri bağlandı. Maliyet: 2.
+- Sonraki en küçük kenar (A,C) = 3. Çevrim oluşturmadığı için bunu da ekliyoruz ve A düğümü de ağaca dahil oluyor. Maliyet: 2 + 3 = 5.
+- Sırada (A,B) = 4 var ama A, B ve C düğümleri zaten birbirine bağlı. Bu kenarı eklersek A-B-C-A kapalı çevrimi oluşur, o yüzden bu kenarı eliyoruz.
+- Bir sonraki kenar (C,D) = 5. Çevrim yapmıyor, bunu da ekleyip D düğümüne ulaşıyoruz. 4 düğümün tamamı bağlandığı için algoritma burada bitiyor. Maliyet: 5 + 5 = 10.
+- Kalan (B,D) = 6 ve (A,D) = 7 kenarları da eklenselerdi sırasıyla B-C-D-B ve A-C-D-A çevrimlerini oluşturacakları için kullanılmadılar.
+
+Özetle;
+- Seçilen kenarlar: (B,C), (A,C), (C,D)
+- Çevrim oluşturan kenarlar: (A,B), (B,D), (A,D)
+- Uğranan düğümler: Önce B ve C, ardından A, son olarak D düğümüne uğranarak {A, B, C, D} tamamlandı.
+- Toplam maliyet: 2 + 3 + 5 = 10

@@ -1,0 +1,18 @@
+1. Soru – Prim Algoritması
+
+A düğümünden başlıyoruz. Başlangıçta sadece A elimizde var ve maliyet 0.
+
+İlk adımda A’dan çıkabileceğimiz kenarlara bakıyoruz: (A,C) = 3, (A,B) = 4 ve (A,D) = 7. En düşük maliyetli kenar (A,C) olduğu için bunu seçip C düğümüne gidiyoruz. 
+Şu ana kadar uğradığımız düğümler A ve C oldu, maliyetimiz 3.
+
+İkinci adımda elimizdeki {A, C} düğümlerinden dışarıya uzanan en ucuz kenarı arıyoruz.
+ Seçeneklerimiz (C,B) = 2, (A,B) = 4, (C,D) = 5 ve (A,D) = 7. En küçüğü 2 ağırlığıyla (C,B) kenarı. Bu kenarı ekleyip B düğümüne uğruyoruz.
+  Uğradığımız düğümler {A, C, B} oldu, toplam maliyet 3 + 2 = 5’e çıktı.
+
+Üçüncü adımda dışarıda kalan tek düğüm D. {A, C, B} kümesinden D’ye giden kenarlar (C,D) = 5, (B,D) = 6 ve (A,D) = 7. En ucuzu (C,D) olduğu için onu seçip D düğümüne ulaşıyoruz. 
+Tüm düğümleri tamamladık.
+
+Özetle;
+- Seçilen kenarlar: (A,C), (B,C), (C,D)
+- Uğranan düğüm sırası: A -> C -> B -> D
+- Toplam maliyet: 3 + 2 + 5 = 10
