@@ -2,7 +2,7 @@
 
 A düğümünden diğer tüm düğümlere en kısa yolları bulmak için mesafe tablosunu 
 adım adım güncelliyoruz (parantez içindeki harfler o düğüme hangi düğüm 
-üzerinden gelindiğini gösteriyor):
+üzerinden gelindiğini gösteriyor): 
 
 Adım       | Seçilen | d[A]  | d[B]   | d[C]   | d[D]
 -----------|---------|-------|--------|--------|-------
